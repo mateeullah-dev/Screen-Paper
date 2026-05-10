@@ -19,7 +19,8 @@
       "PowerShell(Start-Process \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\bin\\\\studio64.exe\" -WindowStyle Normal; Write-Host \"Android Studio launched\")",
       "Bash(Get-Content \"C:\\\\Users\\\\matee\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--Games-Flutter-flutter-application-1\\\\11f8c7da-88f3-44fb-b279-65ddb9a842bf\\\\tasks\\\\bh2kqg7fx.output\" -Wait)",
       "Bash(Select-String -Pattern \"error:|Error:|Running on|Compiling|✓|✗|Exception|flutter:|http://|localhost\" --SimpleMatch)",
-      "Bash(dart run *)"
+      "Bash(dart run *)",
+      "Bash(flutter build *)"
     ]
   }
 }
