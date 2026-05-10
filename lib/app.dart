@@ -13,6 +13,7 @@ class AppRoot extends ConsumerWidget {
 
     return MaterialApp.router(
       title: 'Flutter App',
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,

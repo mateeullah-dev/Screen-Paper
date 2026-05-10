@@ -46,5 +46,25 @@ final wallpaperSearchNotifierProvider =
 
 typedef _$WallpaperSearchNotifier =
     AutoDisposeAsyncNotifier<List<WallpaperEntity>>;
+String _$savedWallpapersNotifierHash() =>
+    r'5cfc2ef636dea87f509bab240fb11982ca297f08';
+
+/// See also [SavedWallpapersNotifier].
+@ProviderFor(SavedWallpapersNotifier)
+final savedWallpapersNotifierProvider =
+    AutoDisposeNotifierProvider<
+      SavedWallpapersNotifier,
+      List<WallpaperEntity>
+    >.internal(
+      SavedWallpapersNotifier.new,
+      name: r'savedWallpapersNotifierProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$savedWallpapersNotifierHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$SavedWallpapersNotifier = AutoDisposeNotifier<List<WallpaperEntity>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

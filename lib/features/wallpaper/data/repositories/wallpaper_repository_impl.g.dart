@@ -7,7 +7,7 @@ part of 'wallpaper_repository_impl.dart';
 // **************************************************************************
 
 String _$wallpaperRepositoryHash() =>
-    r'eca77719ed1f627d104b24a2aab8ff5365511c58';
+    r'26904183898943453a2c3dc1ca6fc71ea54168c1';
 
 /// See also [wallpaperRepository].
 @ProviderFor(wallpaperRepository)

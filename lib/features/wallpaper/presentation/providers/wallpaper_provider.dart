@@ -4,7 +4,10 @@ import '../../../../core/errors/failure.dart';
 import '../../../../core/utils/result.dart';
 import '../../data/repositories/wallpaper_repository_impl.dart';
 import '../../domain/entities/wallpaper_entity.dart';
+import '../../domain/usecases/get_saved_wallpapers_usecase.dart';
 import '../../domain/usecases/get_wallpapers_usecase.dart';
+import '../../domain/usecases/remove_saved_wallpaper_usecase.dart';
+import '../../domain/usecases/save_wallpaper_usecase.dart';
 import '../../domain/usecases/search_wallpapers_usecase.dart';
 
 part 'wallpaper_provider.g.dart';
@@ -98,4 +101,35 @@ class WallpaperSearchNotifier extends _$WallpaperSearchNotifier {
         UnauthorizedFailure(:final message) => message,
         UnexpectedFailure(:final message) => message,
       };
+}
+
+@riverpod
+class SavedWallpapersNotifier extends _$SavedWallpapersNotifier {
+  @override
+  List<WallpaperEntity> build() {
+    final result = GetSavedWallpapersUseCase(
+      ref.read(wallpaperRepositoryProvider),
+    ).call();
+    return switch (result) {
+      Success(:final data) => data,
+      Err() => [],
+    };
+  }
+
+  Future<void> toggle(WallpaperEntity wallpaper) async {
+    final isSaved = state.any((e) => e.id == wallpaper.id);
+    if (isSaved) {
+      await RemoveSavedWallpaperUseCase(
+        ref.read(wallpaperRepositoryProvider),
+      ).call(wallpaper.id);
+      state = state.where((e) => e.id != wallpaper.id).toList();
+    } else {
+      await SaveWallpaperUseCase(
+        ref.read(wallpaperRepositoryProvider),
+      ).call(wallpaper);
+      state = [...state, wallpaper];
+    }
+  }
+
+  bool isSaved(String id) => state.any((e) => e.id == id);
 }

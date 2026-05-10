@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/app_loading.dart';
+import '../../../../router/app_router.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/wallpaper_entity.dart';
@@ -73,36 +75,97 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
     return Scaffold(
       backgroundColor: colorScheme.surfaceContainerLowest,
       bottomNavigationBar: const BannerAdWidget(),
-      body: CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                12,
-                MediaQuery.of(context).padding.top + 12,
-                12,
-                4,
-              ),
-              child: SearchBar(
-                controller: _searchController,
-                hintText: 'Search wallpapers...',
-                onChanged: _onSearchChanged,
-                leading: const Icon(Icons.search),
-                trailing: [
-                  if (_isSearching)
-                    IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: _clearSearch,
-                    ),
-                  IconButton(
-                    icon: const Icon(Icons.refresh),
-                    onPressed: () =>
-                        ref.read(wallpaperNotifierProvider.notifier).refresh(),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: colorScheme.primaryContainer),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(
+                    Icons.wallpaper_rounded,
+                    color: colorScheme.primary,
+                    size: 40,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Wallpapers',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: colorScheme.onPrimaryContainer,
+                          fontWeight: FontWeight.bold,
+                        ),
                   ),
                 ],
               ),
             ),
+            ListTile(
+              leading: Icon(Icons.home_rounded, color: colorScheme.primary),
+              title: const Text('Home'),
+              selected: true,
+              onTap: () => Navigator.of(context).pop(),
+            ),
+            ListTile(
+              leading: Icon(Icons.bookmark_rounded, color: colorScheme.primary),
+              title: const Text('Saved Wallpapers'),
+              onTap: () {
+                Navigator.of(context).pop();
+                context.push(AppRoutes.savedWallpapers);
+              },
+            ),
+          ],
+        ),
+      ),
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            backgroundColor: colorScheme.surfaceContainerLowest,
+            surfaceTintColor: Colors.transparent,
+            toolbarHeight: 64,
+            leading: Builder(
+              builder: (ctx) => Padding(
+                padding: const EdgeInsets.all(10),
+                child: InkWell(
+                  onTap: () => Scaffold.of(ctx).openDrawer(),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Icons.menu_rounded,
+                      // color: colorScheme.primary,
+                      size: 28,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            actions: [
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: SearchBar(
+                  controller: _searchController,
+                  hintText: 'Search...',
+                  onChanged: _onSearchChanged,
+                  constraints: const BoxConstraints.tightFor(height: 40),    
+                  leading: const Icon(Icons.search, size: 28),
+                  
+                  trailing: [
+                    if (_isSearching)
+                      IconButton(
+                        icon: const Icon(Icons.close, size: 18),
+                        onPressed: _clearSearch,
+                        padding: EdgeInsets.zero,
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
           if (_isSearching)
             searchAsync.when(

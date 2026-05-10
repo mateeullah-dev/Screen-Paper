@@ -10,6 +10,7 @@ import '../../data/repositories/wallpaper_repository_impl.dart';
 import '../../domain/entities/wallpaper_entity.dart';
 import '../../domain/entities/wallpaper_target.dart';
 import '../../domain/usecases/set_wallpaper_usecase.dart';
+import '../providers/wallpaper_provider.dart';
 
 class WallpaperDetailArgs {
   const WallpaperDetailArgs({
@@ -179,7 +180,7 @@ class _WallpaperPage extends StatelessWidget {
   }
 }
 
-class _InfoOverlay extends StatelessWidget {
+class _InfoOverlay extends ConsumerWidget {
   const _InfoOverlay({required this.wallpaper});
   final WallpaperEntity wallpaper;
 
@@ -195,7 +196,13 @@ class _InfoOverlay extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isSaved = ref.watch(
+      savedWallpapersNotifierProvider.select(
+        (list) => list.any((e) => e.id == wallpaper.id),
+      ),
+    );
+
     return Container(
       padding: EdgeInsets.fromLTRB(
         20,
@@ -265,6 +272,17 @@ class _InfoOverlay extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 12),
+              GestureDetector(
+                onTap: () => ref
+                    .read(savedWallpapersNotifierProvider.notifier)
+                    .toggle(wallpaper),
+                child: Icon(
+                  isSaved ? Icons.bookmark : Icons.bookmark_border,
+                  color: isSaved ? Colors.amber : Colors.white,
+                  size: 24,
                 ),
               ),
             ],

@@ -12,6 +12,7 @@ import '../../../../core/utils/result.dart';
 import '../../domain/entities/wallpaper_entity.dart';
 import '../../domain/entities/wallpaper_target.dart';
 import '../../domain/repositories/wallpaper_repository.dart';
+import '../datasources/wallpaper_local_datasource.dart';
 import '../datasources/wallpaper_remote_datasource.dart';
 import '../models/wallpaper_model.dart';
 
@@ -21,12 +22,17 @@ part 'wallpaper_repository_impl.g.dart';
 WallpaperRepository wallpaperRepository(Ref ref) {
   return WallpaperRepositoryImpl(
     remoteDataSource: ref.watch(wallpaperRemoteDataSourceProvider),
+    localDataSource: ref.watch(wallpaperLocalDataSourceProvider),
   );
 }
 
 class WallpaperRepositoryImpl implements WallpaperRepository {
-  const WallpaperRepositoryImpl({required this.remoteDataSource});
+  const WallpaperRepositoryImpl({
+    required this.remoteDataSource,
+    required this.localDataSource,
+  });
   final WallpaperRemoteDataSource remoteDataSource;
+  final WallpaperLocalDataSource localDataSource;
 
   @override
   Future<Result<List<WallpaperEntity>>> getWallpapers({int page = 1}) async {
@@ -102,6 +108,35 @@ class WallpaperRepositoryImpl implements WallpaperRepository {
       return ok ? const Success(true) : const Err(Failure.unexpected());
     } on AppException catch (e) {
       return Err(Failure.unexpected(message: e.message));
+    } catch (_) {
+      return const Err(Failure.unexpected());
+    }
+  }
+
+  @override
+  Result<List<WallpaperEntity>> getSavedWallpapers() {
+    try {
+      return Success(localDataSource.getSavedWallpapers());
+    } catch (_) {
+      return const Err(Failure.unexpected());
+    }
+  }
+
+  @override
+  Future<Result<bool>> saveWallpaper(WallpaperEntity wallpaper) async {
+    try {
+      await localDataSource.saveWallpaper(wallpaper);
+      return const Success(true);
+    } catch (_) {
+      return const Err(Failure.unexpected());
+    }
+  }
+
+  @override
+  Future<Result<bool>> removeSavedWallpaper(String id) async {
+    try {
+      await localDataSource.removeSavedWallpaper(id);
+      return const Success(true);
     } catch (_) {
       return const Err(Failure.unexpected());
     }

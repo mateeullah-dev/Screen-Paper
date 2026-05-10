@@ -12,4 +12,8 @@ abstract interface class WallpaperRepository {
     required String imageUrl,
     required WallpaperTarget target,
   });
+
+  Result<List<WallpaperEntity>> getSavedWallpapers();
+  Future<Result<bool>> saveWallpaper(WallpaperEntity wallpaper);
+  Future<Result<bool>> removeSavedWallpaper(String id);
 }
