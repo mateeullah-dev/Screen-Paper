@@ -1,7 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pubspec\")"
+      "Bash(pubspec\")",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter devices *)",
+      "Bash(flutter emulators *)",
+      "Read(//c/Users/matee/AppData/Local/Android/Sdk/system-images/android-37.0//**)",
+      "Read(//c/Users/matee/AppData/Local/Android/Sdk/platforms//**)",
+      "Read(//c/Users/matee/.android/avd//**)",
+      "Read(//c/Users/matee/.android//**)",
+      "Read(//c/Users/matee/AppData/Local/Android/Sdk/skins//**)",
+      "PowerShell($emulator = \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\emulator\\\\emulator.exe\"; & $emulator -list-avds 2>&1)",
+      "PowerShell($emulator = \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\emulator\\\\emulator.exe\"; Start-Process -FilePath $emulator -ArgumentList \"-avd Pixel4_API37 -gpu host\" -WindowStyle Normal; Write-Host \"Emulator launched\")",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(cmd /c \"dir /a \"\"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\system-images\\\\android-37.0\\\\google_apis_playstore_ps16k\\\\x86_64\"\"\")",
+      "PowerShell(Start-Process \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\bin\\\\studio64.exe\" -WindowStyle Normal; Write-Host \"Android Studio launched\")",
+      "Bash(Get-Content \"C:\\\\Users\\\\matee\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--Games-Flutter-flutter-application-1\\\\11f8c7da-88f3-44fb-b279-65ddb9a842bf\\\\tasks\\\\bh2kqg7fx.output\" -Wait)",
+      "Bash(Select-String -Pattern \"error:|Error:|Running on|Compiling|✓|✗|Exception|flutter:|http://|localhost\" --SimpleMatch)"
     ]
   }
 }

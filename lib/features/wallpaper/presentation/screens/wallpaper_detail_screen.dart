@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/ads/interstitial_ad_helper.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/utils/result.dart';
 import '../../data/repositories/wallpaper_repository_impl.dart';
@@ -320,6 +321,7 @@ class _SetWallpaperSheetState extends ConsumerState<_SetWallpaperSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Wallpaper set successfully!')),
         );
+        ref.read(interstitialAdHelperProvider).show();
     }
   }
 

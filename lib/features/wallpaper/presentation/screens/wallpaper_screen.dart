@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/app_loading.dart';
+import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/wallpaper_entity.dart';
 import '../providers/wallpaper_provider.dart';
@@ -71,6 +72,7 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
 
     return Scaffold(
       backgroundColor: colorScheme.surfaceContainerLowest,
+      bottomNavigationBar: const BannerAdWidget(),
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [

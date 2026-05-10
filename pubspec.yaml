@@ -49,6 +49,9 @@ dependencies:
   freezed_annotation: ^2.4.4
   json_annotation: ^4.9.0
 
+  # Ads
+  google_mobile_ads: ^5.1.0
+
   # Wallpaper feature
   http: ^1.2.2
   cached_network_image: ^3.4.1
