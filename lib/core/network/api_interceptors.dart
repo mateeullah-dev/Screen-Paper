@@ -1,12 +1,18 @@
 import 'package:dio/dio.dart';
 
+import '../constants/storage_keys.dart';
+import '../storage/local_storage.dart';
+
 class AppInterceptor extends Interceptor {
-  const AppInterceptor();
+  const AppInterceptor(this._localStorage);
+  final LocalStorage _localStorage;
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    // Add auth headers here when auth is implemented:
-    // options.headers['Authorization'] = 'Bearer $token';
+    final token = _localStorage.getString(StorageKeys.authToken);
+    if (token != null) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
     handler.next(options);
   }
 

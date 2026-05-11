@@ -8,6 +8,8 @@ import '../../../../core/widgets/app_loading.dart';
 import '../../../../router/app_router.dart';
 import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../auth/domain/entities/auth_state.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../domain/entities/wallpaper_entity.dart';
 import '../providers/wallpaper_provider.dart';
 import '../widgets/wallpaper_card.dart';
@@ -72,6 +74,10 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
     final wallpapersAsync = ref.watch(wallpaperNotifierProvider);
     final searchAsync = ref.watch(wallpaperSearchNotifierProvider);
 
+    final authState = ref.watch(authNotifierProvider).valueOrNull;
+    final isAuthenticated = authState is AuthAuthenticated;
+    final user = isAuthenticated ? (authState as AuthAuthenticated).user : null;
+
     return Scaffold(
       backgroundColor: colorScheme.surfaceContainerLowest,
       bottomNavigationBar: const BannerAdWidget(),
@@ -85,19 +91,59 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Icon(
-                    Icons.wallpaper_rounded,
-                    color: colorScheme.primary,
-                    size: 40,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Wallpapers',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: colorScheme.onPrimaryContainer,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
+                  if (isAuthenticated) ...[
+                    CircleAvatar(
+                      radius: 28,
+                      backgroundColor: colorScheme.primary,
+                      backgroundImage: user?.avatarUrl != null
+                          ? NetworkImage(user!.avatarUrl!)
+                          : null,
+                      child: user?.avatarUrl == null
+                          ? Text(
+                              (user?.name.isNotEmpty == true)
+                                  ? user!.name[0].toUpperCase()
+                                  : '?',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: colorScheme.onPrimary,
+                              ),
+                            )
+                          : null,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      user?.name ?? '',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      user?.email ?? '',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onPrimaryContainer.withOpacity(0.7),
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ] else ...[
+                    Icon(
+                      Icons.wallpaper_rounded,
+                      color: colorScheme.primary,
+                      size: 40,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Wallpapers',
+                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -115,6 +161,24 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
                 context.push(AppRoutes.savedWallpapers);
               },
             ),
+            if (isAuthenticated)
+              ListTile(
+                leading: Icon(Icons.logout_rounded, color: colorScheme.error),
+                title: Text('Logout', style: TextStyle(color: colorScheme.error)),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  ref.read(authNotifierProvider.notifier).logout();
+                },
+              )
+            else
+              ListTile(
+                leading: Icon(Icons.login_rounded, color: colorScheme.primary),
+                title: const Text('Login'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  context.push(AppRoutes.login);
+                },
+              ),
           ],
         ),
       ),
