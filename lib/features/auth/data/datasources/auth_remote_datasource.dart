@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -7,9 +8,15 @@ import '../../../../core/errors/app_exception.dart';
 
 part 'auth_remote_datasource.g.dart';
 
+const _webClientId =
+    '357912481619-a5vkhnr5ikbp32d4ntqdfn2bird8ta41.apps.googleusercontent.com';
+
 @riverpod
 AuthRemoteDataSource authRemoteDataSource(Ref ref) =>
-    AuthRemoteDataSourceImpl(FirebaseAuth.instance, GoogleSignIn());
+    AuthRemoteDataSourceImpl(
+      FirebaseAuth.instance,
+      GoogleSignIn(clientId: kIsWeb ? _webClientId : null),
+    );
 
 abstract interface class AuthRemoteDataSource {
   Future<User> loginWithEmail({
@@ -53,6 +60,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<User> loginWithGoogle() async {
     try {
+      if (kIsWeb) {
+        final provider = GoogleAuthProvider();
+        final result = await _auth.signInWithPopup(provider);
+        return result.user!;
+      }
+
       final googleUser = await _googleSignIn.signIn();
       if (googleUser == null) throw const UnauthorizedException('Sign-in cancelled.');
 
