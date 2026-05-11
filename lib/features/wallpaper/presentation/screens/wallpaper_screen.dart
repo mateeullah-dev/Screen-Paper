@@ -76,7 +76,7 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
 
     final authState = ref.watch(authNotifierProvider).valueOrNull;
     final isAuthenticated = authState is AuthAuthenticated;
-    final user = isAuthenticated ? (authState as AuthAuthenticated).user : null;
+    final user = isAuthenticated ? (authState).user : null;
 
     return Scaffold(
       backgroundColor: colorScheme.surfaceContainerLowest,

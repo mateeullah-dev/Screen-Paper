@@ -18,7 +18,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAzuTI7ejt7DfxGC0wb2SKS0_MO9dluvG4',
+    apiKey: 'AIzaSyD7BU35ew8Q29qnxXqhAWXjFCO1y2iiiRc',
     authDomain: 'screen-paper-1cc41.firebaseapp.com',
     projectId: 'screen-paper-1cc41',
     storageBucket: 'screen-paper-1cc41.firebasestorage.app',
@@ -28,7 +28,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCDvjABgCS7SngoLx6XNZN9lxFWAhDa4B4',
+    apiKey: 'AIzaSyAdMZelM8furFgZxoMPvmdOxBa5UbfpAN8',
     appId: '1:357912481619:android:8ab2aa84ccffd3051d1ba6',
     messagingSenderId: '357912481619',
     projectId: 'screen-paper-1cc41',
