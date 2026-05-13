@@ -10,6 +10,7 @@ import '../../../../core/widgets/banner_ad_widget.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../auth/domain/entities/auth_state.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../subscription/presentation/providers/subscription_provider.dart';
 import '../../domain/entities/wallpaper_entity.dart';
 import '../providers/wallpaper_provider.dart';
 import '../widgets/wallpaper_card.dart';
@@ -124,7 +125,7 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
                     Text(
                       user?.email ?? '',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onPrimaryContainer.withOpacity(0.7),
+                            color: colorScheme.onPrimaryContainer.withValues(alpha: 0.7),
                           ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -159,6 +160,16 @@ class _WallpaperScreenState extends ConsumerState<WallpaperScreen> {
               onTap: () {
                 Navigator.of(context).pop();
                 context.push(AppRoutes.savedWallpapers);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.subscriptions_rounded, color: colorScheme.primary),
+              title: const Text('Subscription'),
+              onTap: () {
+                Navigator.of(context).pop();
+                final subState = ref.read(subscriptionNotifierProvider).valueOrNull;
+                final isSubscribed = subState?.isEntitled ?? false;
+                context.push(isSubscribed ? AppRoutes.subscriptionManage : AppRoutes.paywall);
               },
             ),
             if (isAuthenticated)

@@ -5,4 +5,6 @@ abstract final class StorageKeys {
   static const String isDarkMode = 'is_dark_mode';
   static const String onboardingComplete = 'onboarding_complete';
   static const String savedWallpapers = 'saved_wallpapers';
+  static const String subscription = 'subscription';
+  static const String subscriptionCachedAt = 'subscription_cached_at';
 }

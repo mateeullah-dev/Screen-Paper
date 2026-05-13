@@ -29,7 +29,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAdMZelM8furFgZxoMPvmdOxBa5UbfpAN8',
-    appId: '1:357912481619:android:8ab2aa84ccffd3051d1ba6',
+    appId: '1:357912481619:android:b19f23569c2845a21d1ba6',
     messagingSenderId: '357912481619',
     projectId: 'screen-paper-1cc41',
     storageBucket: 'screen-paper-1cc41.firebasestorage.app',

@@ -155,6 +155,22 @@ Do not call `SharedPreferences.getInstance()` anywhere else.
 
 ---
 
+## Auth Screen UI Conventions
+
+All auth screens share a consistent visual style — follow this when adding new auth screens:
+
+- **Background**: `Image.asset('assets/images/Login_BG.png', fit: BoxFit.cover)` inside a `Stack(fit: StackFit.expand)`
+- **Glass card**: `color: Colors.black.withValues(alpha: 0.35)`, `borderRadius: 24`, `border: white @ 0.08 alpha`, `boxShadow: black @ 0.3`
+- **Text fields** (`_GlassTextField`): white container @ 0.1 alpha, `borderRadius: 14`, white text/icons, `InputBorder.none`
+- **Primary button**: `LinearGradient([Color(0xFF7B5EA7), Color(0xFF9B59B6)])`, `borderRadius: 14`, purple shadow @ 0.4 alpha, `label + Icons.arrow_forward`
+- **Outline buttons**: `OutlinedButton` with white bg @ 0.08 alpha, white border @ 0.3 alpha
+- **Back navigation**: `Icons.arrow_back_ios_new` white icon — no `AppBar` on auth screens
+- **Text colors**: titles `Colors.white`, subtitles `white @ 0.75`, footer text `white @ 0.7`, disabled/hint `white @ 0.4–0.5`
+- **Error text**: `Color(0xFFFF8A80)`
+- **Use `.withValues(alpha:)` not `.withOpacity()`** (deprecated in current Flutter SDK)
+
+---
+
 ## Key Files
 
 | File | Purpose |

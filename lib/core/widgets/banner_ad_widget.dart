@@ -2,24 +2,32 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import '../../features/subscription/presentation/providers/subscription_provider.dart';
 import '../ads/ad_constants.dart';
 
-class BannerAdWidget extends StatefulWidget {
+class BannerAdWidget extends ConsumerStatefulWidget {
   const BannerAdWidget({super.key});
 
   @override
-  State<BannerAdWidget> createState() => _BannerAdWidgetState();
+  ConsumerState<BannerAdWidget> createState() => _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
+class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
   BannerAd? _ad;
   bool _loaded = false;
 
   @override
   void initState() {
     super.initState();
+    // Delay so Riverpod providers are ready before we check entitlement.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadAdIfAllowed());
+  }
+
+  void _loadAdIfAllowed() {
+    if (ref.read(isSubscribedProvider)) return; // entitled — no SDK call
     _loadAd();
   }
 
@@ -49,6 +57,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // Suppress ad entirely for entitled users — no SDK request, no widget.
+    if (ref.watch(isSubscribedProvider)) return const SizedBox.shrink();
     if (!_loaded || _ad == null) return const SizedBox.shrink();
     return SafeArea(
       child: SizedBox(

@@ -7,20 +7,12 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:357912481619:android:8ab2aa84ccffd3051d1ba6",
+        "mobilesdk_app_id": "1:357912481619:android:b19f23569c2845a21d1ba6",
         "android_client_info": {
-          "package_name": "com.example.flutter_application_1"
+          "package_name": "com.matti.wallpaper"
         }
       },
       "oauth_client": [
-        {
-          "client_id": "357912481619-4om030ffraljj5os404pkts0qttkpn64.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.flutter_application_1",
-            "certificate_hash": "629c0907a40843a269e8a354ec48e83ff023e645"
-          }
-        },
         {
           "client_id": "357912481619-a5vkhnr5ikbp32d4ntqdfn2bird8ta41.apps.googleusercontent.com",
           "client_type": 3

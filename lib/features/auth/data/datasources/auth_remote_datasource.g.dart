@@ -7,7 +7,7 @@ part of 'auth_remote_datasource.dart';
 // **************************************************************************
 
 String _$authRemoteDataSourceHash() =>
-    r'063661f51c90b1990277f4bf0a2aebb604512d5a';
+    r'264dfb4692458378d8a3f7129ab2af2c11bccb1a';
 
 /// See also [authRemoteDataSource].
 @ProviderFor(authRemoteDataSource)

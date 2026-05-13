@@ -10,6 +10,8 @@ import '../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
+import '../features/subscription/presentation/screens/paywall_screen.dart';
+import '../features/subscription/presentation/screens/subscription_management_screen.dart';
 import '../features/wallpaper/presentation/screens/saved_wallpapers_screen.dart';
 import '../features/wallpaper/presentation/screens/wallpaper_detail_screen.dart';
 import '../features/wallpaper/presentation/screens/wallpaper_screen.dart';
@@ -26,6 +28,9 @@ abstract final class AppRoutes {
   static const signUp = '/auth/signup';
   static const forgotPassword = '/auth/forgot-password';
   static const verifyEmail = '/auth/verify-email';
+
+  static const paywall = '/subscription/paywall';
+  static const subscriptionManage = '/subscription/manage';
 }
 
 @Riverpod(keepAlive: true)
@@ -44,7 +49,8 @@ GoRouter appRouter(Ref ref) {
 
       final authValue = authState.valueOrNull;
 
-      if (authValue is AuthUnauthenticated && !isOnAuthRoute) {
+      final isOnSubscriptionRoute = location.startsWith('/subscription');
+      if (authValue is AuthUnauthenticated && !isOnAuthRoute && !isOnSubscriptionRoute) {
         return AppRoutes.login;
       }
       if (authValue is AuthAuthenticated && isOnAuthRoute) {
@@ -91,6 +97,14 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.savedWallpapers,
         builder: (context, state) => const SavedWallpapersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.paywall,
+        builder: (context, state) => const PaywallScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionManage,
+        builder: (context, state) => const SubscriptionManagementScreen(),
       ),
     ],
   );

@@ -22,7 +22,28 @@
       "Bash(dart run *)",
       "Bash(flutter build *)",
       "Bash(Get-Content *)",
-      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH\"; cd \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\android\"; .\\\\gradlew.bat signingReport)"
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH\"; cd \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\android\"; .\\\\gradlew.bat signingReport)",
+      "Bash(Get-ChildItem -Path \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\" -Recurse -Directory)",
+      "Bash(Select-Object FullName)",
+      "Bash(ConvertTo-Json)",
+      "Bash(dir \"C:\\\\Program Files\")",
+      "Bash(findstr -i \"java\\\\|jdk\\\\|jre\\\\|android\")",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\" -ErrorAction SilentlyContinue | Where-Object { $_.Name -imatch \"java|jdk|jre|android\" } | Select-Object Name, FullName)",
+      "Bash(JAVA_HOME='C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr' PATH='C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\\\\bin:__TRACKED_VAR__' flutter run -d 127.0.0.1:21503)",
+      "PowerShell(cmd /c dir \"C:\\\\Program Files\\\\Android\\\\Android Studio\")",
+      "PowerShell(cmd /c dir \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\")",
+      "Read(//c/Users/matee/AppData/Local/Android/sdk/ndk/**)",
+      "Read(//c/Users/matee/AppData/Local/Android/sdk/**)",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Android\\\\Android Studio1\\\\jbr\"; cd \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\android\"; .\\\\gradlew bundleRelease --info 2>&1 | Select-String -Pattern \"strip|FAILED|Exception|llvm\" -Context 1,2 | Select-Object -First 80)",
+      "PowerShell($aab = \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\build\\\\app\\\\outputs\\\\bundle\\\\release\\\\app-release.aab\"; Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\($aab\\); $zip.Entries | Select-Object FullName | Select-Object -First 40; $zip.Dispose\\(\\))",
+      "PowerShell($aab = \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\build\\\\app\\\\outputs\\\\bundle\\\\release\\\\app-release.aab\"; Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\($aab\\); $count = $zip.Entries.Count; $first = $zip.Entries[0].FullName; $zip.Dispose\\(\\); \"Count: $count, First: $first\")",
+      "PowerShell($aab = \"D:\\\\Games\\\\Flutter\\\\flutter_application_1\\\\build\\\\app\\\\outputs\\\\bundle\\\\release\\\\app-release.aab\"; Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\($aab\\); $result = $zip.Entries | ForEach-Object { $_.FullName } | Where-Object { $_ -match \"BUNDLE-METADATA\" }; $zip.Dispose\\(\\); $result)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(flutter build *)",
+      "PowerShell(flutter doctor *)",
+      "PowerShell(cmd /c \"echo y | flutter doctor --android-licenses\")",
+      "Bash(flutter run *)",
+      "PowerShell(Remove-Item *)"
     ]
   }
 }
